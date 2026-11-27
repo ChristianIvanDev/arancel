@@ -2,7 +2,7 @@
   "name": "arancel",
   "private": true,
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Simulador de pedimentos de importación para México: calcula IGI, DTA, IVA y prevalidación a partir del valor de la mercancía, y explica cada paso con su fundamento legal.",
   "scripts": {
@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.9.0",
