@@ -336,6 +336,7 @@ select {
 
 .total {
   margin: 0;
+  font-variant-numeric: tabular-nums;
   font-size: 40px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -361,4 +362,155 @@ select {
   .rejilla {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.derecha {
+  text-align: right;
+}
+
+.liquidacion {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.liquidacion th,
+.liquidacion td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.liquidacion thead th:first-child,
+.tabla thead th:first-child {
+  text-align: left;
+}
+
+.liquidacion thead th {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+  padding-top: 0;
+}
+
+.liquidacion td + td {
+  padding-left: 10px;
+}
+
+.liquidacion tbody th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.liquidacion tfoot th,
+.liquidacion tfoot td {
+  border-bottom: 0;
+  font-weight: 650;
+  font-size: 15px;
+  text-align: left;
+}
+
+.liquidacion tfoot td.derecha {
+  text-align: right;
+}
+
+.clave {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+.concepto {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+.nota {
+  margin: 12px 0 0;
+  line-height: 1.45;
+}
+
+.desglose {
+  margin-top: 24px;
+}
+
+.tabla-desplazable {
+  overflow-x: auto;
+  margin: 0 -24px;
+  padding: 0 24px;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabla th:first-child {
+  padding-left: 0;
+}
+
+.tabla td:last-child,
+.tabla th:last-child {
+  padding-right: 0;
+}
+
+.tabla thead th {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.tabla tbody th {
+  text-align: left;
+  font-weight: 500;
+  white-space: normal;
+  min-width: 200px;
+}
+
+.tabla tfoot th,
+.tabla tfoot td {
+  font-weight: 650;
+  border-bottom: 0;
+  text-align: left;
+}
+
+.tabla tfoot td.derecha {
+  text-align: right;
+}
+
+.partida-nombre {
+  display: block;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--good-soft);
+  color: var(--good);
+  font-size: 12px;
+  font-weight: 550;
 }
