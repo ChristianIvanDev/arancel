@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Captura } from './components/Captura';
 import { Desglose } from './components/Desglose';
+import { Explicacion } from './components/Explicacion';
+import { explicar } from './core/explicacion';
 import { Resumen } from './components/Resumen';
 import { formularioVacio, leerFormulario, type Formulario } from './core/formulario';
 import { calcularPedimento } from './core/pedimento';
@@ -26,7 +28,12 @@ export function App() {
           <Captura form={form} errores={tocado ? errores : {}} onCambio={setForm} />
           <Resumen resultado={resultado} faltan={Object.keys(errores).length} />
         </div>
-        {resultado && operacion && <Desglose resultado={resultado} partidas={operacion.partidas} />}
+        {resultado && operacion && (
+          <>
+            <Desglose resultado={resultado} partidas={operacion.partidas} />
+            <Explicacion pasos={explicar(operacion, resultado)} cuotas={resultado.cuotas} />
+          </>
+        )}
       </main>
     </div>
   );
