@@ -1,4 +1,5 @@
 import { leerMonto } from './dinero';
+import type { Incoterm } from './incoterms';
 import type { Operacion, Partida, TratoIva } from './pedimento';
 
 /**
@@ -19,6 +20,8 @@ export interface PartidaForm {
 export type MonedaForm = 'USD' | 'MXN' | 'otra';
 
 export interface Formulario {
+  /** Solo orienta sobre qué gastos sumar; no cambia el cálculo. */
+  incoterm: Incoterm;
   moneda: MonedaForm;
   /** Nombre de la otra moneda, por ejemplo «EUR». */
   otraMoneda: string;
@@ -41,6 +44,7 @@ export function partidaVacia(): PartidaForm {
 
 export function formularioVacio(): Formulario {
   return {
+    incoterm: 'FOB',
     moneda: 'USD',
     otraMoneda: 'EUR',
     equivalencia: '',

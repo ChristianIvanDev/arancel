@@ -1,5 +1,6 @@
 import type { Errores, Formulario, MonedaForm, PartidaForm } from '../core/formulario';
 import { partidaVacia } from '../core/formulario';
+import { INCOTERMS, LISTA_INCOTERMS, type Incoterm } from '../core/incoterms';
 import type { TratoIva } from '../core/pedimento';
 import { atributosError, Campo } from './Campo';
 
@@ -79,6 +80,22 @@ export function Captura({ form, errores, onCambio }: Props) {
         </div>
         <h3>Gastos hasta la frontera</h3>
         <p className="muted small sin-margen">Solo los que no estén ya incluidos en el precio de la factura, en {moneda}.</p>
+        <div className="incoterm">
+          <Campo id="incoterm" etiqueta="Incoterm de la compra">
+            {(id) => (
+              <select id={id} value={form.incoterm} onChange={(e) => set('incoterm', e.target.value as Incoterm)} aria-describedby="incoterm-guia">
+                {LISTA_INCOTERMS.map((i) => (
+                  <option key={i} value={i}>
+                    {i} · {INCOTERMS[i].nombre}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Campo>
+          <p className="incoterm-guia" id="incoterm-guia">
+            <strong>Qué sumar:</strong> {INCOTERMS[form.incoterm].sumar}
+          </p>
+        </div>
         <div className="rejilla">
           {GASTOS.map(([k, etiqueta]) => (
             <Campo key={k} id={k} etiqueta={etiqueta} error={errores[k]}>

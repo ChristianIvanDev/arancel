@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Captura } from './components/Captura';
 import { Desglose } from './components/Desglose';
+import { Ejemplos } from './components/Ejemplos';
 import { Explicacion } from './components/Explicacion';
 import { explicar } from './core/explicacion';
 import { Resumen } from './components/Resumen';
@@ -24,6 +25,7 @@ export function App() {
         <span className="muted small tagline">Simulador de pedimentos de importación</span>
       </header>
       <main className="principal">
+        <Ejemplos onElegir={setForm} />
         <div className="simulador">
           <Captura form={form} errores={tocado ? errores : {}} onCambio={setForm} />
           <Resumen resultado={resultado} faltan={Object.keys(errores).length} />
