@@ -1,19 +1,35 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Captura } from './components/Captura';
 import { Desglose } from './components/Desglose';
 import { Ejemplos } from './components/Ejemplos';
 import { Explicacion } from './components/Explicacion';
-import { explicar } from './core/explicacion';
 import { Resumen } from './components/Resumen';
+import { codificar, decodificar } from './core/compartir';
+import { explicar } from './core/explicacion';
 import { formularioVacio, leerFormulario, type Formulario } from './core/formulario';
 import { calcularPedimento } from './core/pedimento';
 
+/** Si se abrió un enlace compartido, se empieza con esa simulación. */
+function inicial(): Formulario {
+  const codigo = window.location.hash.slice(1);
+  return (codigo && decodificar(codigo)) || formularioVacio();
+}
+
 export function App() {
-  const [form, setForm] = useState<Formulario>(formularioVacio);
+  const [form, setForm] = useState<Formulario>(inicial);
   const { operacion, errores } = useMemo(() => leerFormulario(form), [form]);
   const resultado = useMemo(() => (operacion ? calcularPedimento(operacion) : null), [operacion]);
   // Mientras la persona no haya escrito nada, no se le muestran errores en rojo.
   const tocado = form.tipoCambio !== '' || form.partidas.some((p) => p.valor !== '' || p.tasaIgi !== '');
+
+  // El enlace siempre refleja lo capturado: recargar no pierde nada y se puede copiar en cualquier momento.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      const hash = tocado ? `#${codificar(form)}` : '';
+      if (window.location.hash !== hash) history.replaceState(null, '', hash || window.location.pathname);
+    }, 300);
+    return () => clearTimeout(id);
+  }, [form, tocado]);
 
   return (
     <div className="shell">
@@ -25,10 +41,17 @@ export function App() {
         <span className="muted small tagline">Simulador de pedimentos de importación</span>
       </header>
       <main className="principal">
-        <Ejemplos onElegir={setForm} />
+        <div className="solo-impresion">
+          <h1>Simulación de pedimento de importación</h1>
+          <p className="muted">
+            {new Date().toLocaleDateString('es-MX', { dateStyle: 'long' })} · Incoterm {form.incoterm} ·{' '}
+            {form.moneda === 'MXN' ? 'Factura en pesos' : `Tipo de cambio ${form.tipoCambio}${form.moneda === 'otra' ? ` · ${form.equivalencia} USD por ${form.otraMoneda}` : ''}`} · Estimación, no sustituye al pedimento.
+          </p>
+        </div>
+        <Ejemplos onElegir={setForm} onLimpiar={tocado ? () => setForm(formularioVacio()) : undefined} />
         <div className="simulador">
           <Captura form={form} errores={tocado ? errores : {}} onCambio={setForm} />
-          <Resumen resultado={resultado} faltan={Object.keys(errores).length} />
+          <Resumen resultado={resultado} faltan={Object.keys(errores).length} enlace={() => `${window.location.origin}${window.location.pathname}#${codificar(form)}`} />
         </div>
         {resultado && operacion && (
           <>

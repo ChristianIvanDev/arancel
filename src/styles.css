@@ -697,3 +697,97 @@ select {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.ejemplos-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ejemplos-cabeza .ejemplos-titulo {
+  margin: 0;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+
+.solo-impresion {
+  display: none;
+}
+
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #f3f4f6;
+    --ink: #000;
+    --ink-2: #222;
+    --muted: #555;
+    --line: #ccc;
+    --accent-ink: #1e40af;
+    --shadow: none;
+  }
+
+  body {
+    font-size: 12px;
+  }
+
+  .topbar,
+  .ejemplos,
+  .captura,
+  .acciones,
+  .acciones + p,
+  .fuentes summary {
+    display: none;
+  }
+
+  .principal {
+    padding: 0;
+    max-width: none;
+  }
+
+  .simulador {
+    display: block;
+  }
+
+  .resumen {
+    position: static;
+  }
+
+  .tarjeta {
+    border: 0;
+    padding: 0;
+    margin-top: 18px;
+    break-inside: auto;
+  }
+
+  .paso {
+    break-inside: avoid;
+  }
+
+  .tabla-desplazable {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tabla {
+    font-size: 10px;
+  }
+
+  .solo-impresion {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .solo-impresion h1 {
+    margin: 0 0 4px;
+    font-size: 18px;
+  }
+}

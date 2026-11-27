@@ -3,14 +3,23 @@ import type { Formulario } from '../core/formulario';
 
 interface Props {
   onElegir: (f: Formulario) => void;
+  /** Si hay algo capturado, se ofrece empezar de cero. */
+  onLimpiar?: () => void;
 }
 
-export function Ejemplos({ onElegir }: Props) {
+export function Ejemplos({ onElegir, onLimpiar }: Props) {
   return (
     <section className="ejemplos" aria-labelledby="t-ejemplos">
-      <h2 id="t-ejemplos" className="ejemplos-titulo">
-        Probar con un ejemplo
-      </h2>
+      <div className="ejemplos-cabeza">
+        <h2 id="t-ejemplos" className="ejemplos-titulo">
+          Probar con un ejemplo
+        </h2>
+        {onLimpiar && (
+          <button className="btn btn-ghost btn-sm" onClick={onLimpiar}>
+            Empezar de cero
+          </button>
+        )}
+      </div>
       <ul>
         {EJEMPLOS.map((e) => (
           <li key={e.id}>
