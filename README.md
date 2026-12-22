@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Arancel
 
 **Simulador de pedimentos de importación para México.** Capturas el valor de tu mercancía, los fletes y seguros, y Arancel calcula el IGI, el DTA, el IEPS, el IVA y la prevalidación, con cada paso explicado y su fundamento legal.
