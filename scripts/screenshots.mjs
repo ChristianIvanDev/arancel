@@ -97,6 +97,8 @@ async function shoot(file, url, prepare, { width, height, mobile = false }) {
 
 try {
   await send('Page.enable');
+  // El descargo ya aceptado, para que no tape las capturas
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { localStorage.setItem('arancel:descargo:v1', '2026-12-21') } catch {}" });
   for (const scheme of ['claro', 'oscuro']) {
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme === 'oscuro' ? 'dark' : 'light' }] });
     for (const s of SHOTS) await shoot(`${s.name}-${scheme}.png`, BASE, s.prepare, { width: 1440, height: 900 });

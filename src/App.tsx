@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Aviso, abrirDescargo } from './components/Aviso';
 import { Captura } from './components/Captura';
 import { Desglose } from './components/Desglose';
 import { Ejemplos } from './components/Ejemplos';
 import { Explicacion } from './components/Explicacion';
 import { Resumen } from './components/Resumen';
 import { codificar, decodificar } from './core/compartir';
+import { CUOTAS_VIGENTES } from './core/cuotas';
 import { explicar } from './core/explicacion';
 import { formularioVacio, leerFormulario, type Formulario } from './core/formulario';
 import { calcularPedimento } from './core/pedimento';
@@ -60,6 +62,22 @@ export function App() {
           </>
         )}
       </main>
+      <footer className="pie">
+        <p>
+          Arancel no envía tus datos: todo se calcula en este navegador. Es una estimación y no sustituye al pedimento:{' '}
+          <button type="button" className="enlace-descargo" onClick={abrirDescargo}>descargo de responsabilidad</button>.{' '}
+          <a href="https://github.com/ChristianIvanDev/arancel" rel="noopener" target="_blank">Código en GitHub</a>
+        </p>
+      </footer>
+      <Aviso
+        clave="arancel:descargo:v1"
+        nombre="Arancel"
+        fuenteOficial="tu agente aduanal, la TIGIE vigente y las publicaciones del DOF"
+        especificos={[
+          <><strong>La tasa del IGI la capturas tú.</strong> Las de los ejemplos son ilustrativas: la tarifa cambia por decreto y hay que confirmar la de tu fracción. El DTA y la prevalidación usan montos de {CUOTAS_VIGENTES.anio}.</>,
+          <><strong>No calcula todo lo que puede cobrar la aduana.</strong> Faltan las cuotas compensatorias, los regímenes temporales y el IMMEX, y no sustituye al pedimento que elabora el agente aduanal.</>,
+        ]}
+      />
     </div>
   );
 }

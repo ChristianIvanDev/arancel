@@ -717,6 +717,23 @@ select {
   margin: 18px 0 8px;
 }
 
+.pie {
+  width: 100%;
+  max-width: 1240px;
+  margin: auto auto 0;
+  padding: 0 28px 28px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pie p {
+  margin: 0;
+}
+
+.pie a {
+  color: inherit;
+}
+
 .solo-impresion {
   display: none;
 }
@@ -739,6 +756,7 @@ select {
   }
 
   .topbar,
+  .pie,
   .ejemplos,
   .captura,
   .acciones,

@@ -48,6 +48,10 @@ Los montos que cambian cada año están en un solo archivo (`src/core/cuotas.ts`
 
 **Lo que Arancel no hace:** no trae las tasas del IGI. La TIGIE cambia por decreto varias veces al año, así que la tasa de cada fracción se captura a mano desde la fuente oficial; las de los ejemplos son ilustrativas. Tampoco calcula cuotas compensatorias, regímenes temporales ni IMMEX. Es una estimación para planear una compra, no sustituye al pedimento que elabora el agente aduanal.
 
+## Descargo de responsabilidad
+
+Al abrir Arancel por primera vez hay que aceptar un descargo: los resultados son una estimación y pueden no coincidir con lo que cobre la aduana. Confirma siempre con tu agente aduanal, la TIGIE vigente y el DOF. La aceptación solo se guarda en tu navegador, y el texto se puede volver a abrir desde el pie de la página.
+
 ## Cómo está hecho
 
 - **Cálculo separado de la interfaz.** `src/core/` no sabe nada de React: valor en aduana, contribuciones, explicación, lectura del formulario y enlace compartido, cada uno con sus pruebas.
