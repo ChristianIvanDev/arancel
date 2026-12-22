@@ -24,7 +24,7 @@ export function Resumen({ resultado, faltan, enlace }: Props) {
       setCopiado(true);
       setTimeout(() => setCopiado(false), 2000);
     } catch {
-      // Sin permiso para el portapapeles: el enlace ya está en la barra de direcciones.
+      // Sin permiso para el portapapeles: se muestra para copiarlo a mano.
       window.prompt('Copia este enlace:', enlace());
     }
   };

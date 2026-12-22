@@ -11,6 +11,12 @@ import { explicar } from './core/explicacion';
 import { formularioVacio, leerFormulario, type Formulario } from './core/formulario';
 import { calcularPedimento } from './core/pedimento';
 
+/**
+ * Dentro de una suite con datos de clientes (servida en /m/…), lo capturado no se escribe en la
+ * dirección: quedaría sin cifrar en el historial del navegador. El enlace solo se arma al copiarlo.
+ */
+const EN_SUITE = import.meta.env.BASE_URL.startsWith('/m/');
+
 /** Si se abrió un enlace compartido, se empieza con esa simulación. */
 function inicial(): Formulario {
   const codigo = window.location.hash.slice(1);
@@ -24,14 +30,22 @@ export function App() {
   // Mientras la persona no haya escrito nada, no se le muestran errores en rojo.
   const tocado = form.tipoCambio !== '' || form.partidas.some((p) => p.valor !== '' || p.tasaIgi !== '');
 
-  // El enlace siempre refleja lo capturado: recargar no pierde nada y se puede copiar en cualquier momento.
+  // La dirección siempre refleja lo capturado (salvo en una suite): recargar no pierde nada y se puede copiar en cualquier momento.
   useEffect(() => {
     const id = setTimeout(() => {
-      const hash = tocado ? `#${codificar(form)}` : '';
+      const hash = tocado && !EN_SUITE ? `#${codificar(form)}` : '';
       if (window.location.hash !== hash) history.replaceState(null, '', hash || window.location.pathname);
     }, 300);
     return () => clearTimeout(id);
   }, [form, tocado]);
+
+  // En una suite, recargar no recupera lo capturado: se avisa antes de salir.
+  useEffect(() => {
+    if (!EN_SUITE || !tocado) return;
+    const alSalir = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener('beforeunload', alSalir);
+    return () => window.removeEventListener('beforeunload', alSalir);
+  }, [tocado]);
 
   return (
     <div className="shell">
